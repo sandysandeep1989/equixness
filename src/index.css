@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --oxblood: #74251F;
+    --oxblood-light: #8E3029;
+    --oxblood-dark: #5A1C17;
+    --warm-ivory: #F9F0E1;
+    --warm-ivory-muted: #EDE3D2;
+    --warm-ivory-light: #FAF4EA;
+    --soft-black: #242323;
+    --soft-black-light: #343232;
+    --soft-black-dark: #1A1919;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--warm-ivory);
+    color: var(--soft-black);
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: visible;
+    background-color: var(--warm-ivory);
+    -webkit-overflow-scrolling: touch;
+    font-family: 'Plus Jakarta Sans', 'Geist', sans-serif;
+  }
+}
+
+.font-heading {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-display {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.font-serif-display {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-instrument {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-sans-editorial {
+  font-family: 'Plus Jakarta Sans', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.editorial-heading {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.serif-italic {
+  font-family: 'Geist', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.grotesk-luxury {
+  font-family: 'Plus Jakarta Sans', 'Geist', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Subtle architectural luxury grid */
+.fine-grid-boundary {
+  border-left: 1px solid rgba(116, 37, 31, 0.12);
+  border-right: 1px solid rgba(116, 37, 31, 0.12);
+}
+
+.fine-grid-dark-boundary {
+  border-left: 1px solid rgba(247, 240, 227, 0.12);
+  border-right: 1px solid rgba(247, 240, 227, 0.12);
+}
+
+.bg-grid-ivory {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(116, 37, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(116, 37, 31, 0.04) 1px, transparent 1px);
+}
+
+.bg-grid-dark {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(247, 240, 227, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 240, 227, 0.04) 1px, transparent 1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F0E3;
+}
+::-webkit-scrollbar-thumb {
+  background: #74251F;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5A1C17;
+}
+
