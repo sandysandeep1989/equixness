@@ -26,13 +26,14 @@ export const Footer: React.FC = () => {
           {/* Logo & Tagline */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2">
-              <span
-                id="footer-logo"
-                className="font-heading text-3xl sm:text-4xl font-extrabold lowercase tracking-tighter text-[#F7F0E3]"
-              >
-                equinexx
-              </span>
-              <span className="w-2 h-2 rounded-none bg-[#74251F]" />
+                 <img
+              src="/assets/equinexx-white.png"
+              alt="Equinexx Logo"
+              width={544}
+              height={148}
+              className="h-auto w-[150px] md:w-[190px] lg:w-[220px]"
+            />
+          
             </div>
 
             <p

@@ -73,59 +73,32 @@ export const FounderSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-8">
 
             {/* Pull Quote in Light Warm Tone */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 bg-[#1A1919] border-l-4 border-[#74251F] relative shadow-lg"
-            >
-              <Quote className="w-8 h-8 text-[#F9F0E1] mb-3 opacity-60" />
-              <blockquote
-                id="founder-pull-quote"
-                className="font-heading text-3xl sm:text-4xl md:text-5xl font-normal leading-[1.08] text-[#F9F0E1] tracking-tight"
-              >
-                I Don't Describe The Market. I Operate In It.
-              </blockquote>
-            </motion.div>
+            
+
 
             {/* Founder Story Copy (Preserved Exactly) */}
             <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#F7F0E3]/85 font-sans-editorial">
-              <p id="founder-story-p1">
-                Active In Financial Markets From The Age Of Sixteen — Not As An Observer, But As A Participant With Real Capital. Over A Decade, That Experience Evolved From Direct Market Activity Into A Deep Understanding Of How Capital Actually Moves: Who Moves It, When, And Why.
+              
+             <p> I entered the financial markets at sixteen with curiosity and conviction. </p>
+              <p>
+                There was no blueprint. I taught myself, balanced college with trading, made mistakes, learned difficult lessons, and kept showing up every single day. The markets were never just a profession to me. They became an obsession. I wanted to understand not just how prices move, but how capital moves, how relationships are built, and how opportunities are created.
               </p>
 
-              <p id="founder-story-p2">
-                The Shift From Trading To Facilitation Was Natural — A Consequence Of Being In Enough Rooms Where Deals Happened, Until Being Present In Those Rooms Became The Capability Itself.
-              </p>
+              <p >
+               Over the past decade, that pursuit has taken me from trading to private equity, pre IPO opportunities, and the broader capital markets ecosystem. Every step has reinforced one belief: lasting success is built on trust, not transactions.
+                 </p>
 
-              <p id="founder-story-p3" className="pt-2 border-t border-[#F7F0E3]/15 text-[#F7F0E3]/90 font-medium">
-                Equinexx Is Not Built On Credentials. It Is Built On Presence — On A Decade Of Market Participation, Relationship Depth, And The Kind Of Access That Cannot Be Acquired Any Other Way.
-              </p>
+              <p>
+                Today, that journey has grown into Equinexx, a capital markets firm operating across listed equities, pre IPO, unlisted securities, and private equity.
+               </p>
+
+               <p>Everything we have built has come from starting with nothing, earning trust one relationship at a time, and staying true to the values that shaped us from day one.</p>
+
+              <p className="pt-2 border-t border-[#F7F0E3]/15 text-[#ffd899]/90 font-style-[italic] font-medium">"The market never promised me success. It only rewarded the days I refused to quit."</p>
+            
             </div>
 
-            {/* Tags */}
-            <div className="pt-4 flex flex-wrap gap-3">
-              <span
-                id="tag-market-active"
-                className="px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase bg-[#74251F]/20 text-[#F7F0E3] border border-[#74251F]/40"
-              >
-                MARKET ACTIVE
-              </span>
-              <span
-                id="tag-execution-focused"
-                className="px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase bg-[#74251F]/20 text-[#F7F0E3] border border-[#74251F]/40"
-              >
-                EXECUTION-FOCUSED
-              </span>
-              <span
-                id="tag-network-driven"
-                className="px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase bg-[#74251F]/20 text-[#F7F0E3] border border-[#74251F]/40"
-              >
-                NETWORK DRIVEN
-              </span>
-            </div>
-
+           
           </div>
 
         </div>

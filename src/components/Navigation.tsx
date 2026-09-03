@@ -60,9 +60,13 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenContact }) => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <span className="font-heading text-2xl md:text-[26px] font-bold lowercase tracking-tight text-[#242323] group-hover:text-[#74251F] transition-colors">
-              equinexx
-            </span>
+            <img
+              src="/assets/equinexx-logo.png"
+              alt="Equinexx Logo"
+              width={544}
+              height={148}
+               className="h-auto w-[150px] md:w-[190px] lg:w-[220px]"
+            />
           </a>
 
           {/* Desktop Nav Items */}
