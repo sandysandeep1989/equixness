@@ -10,40 +10,40 @@ export const MarketCategories: React.FC = () => {
       id: 'cat-01',
       num: '01',
       title: 'Listed',
-      subtitle: 'EQUITY EXECUTION',
-      description: 'Institutional-grade block placements and specialized secondary market execution with strict market neutrality and minimal market impact.',
-      tags: ['BLOCK TRADES', 'HIGH LIQUIDITY', 'INSTITUTIONAL'],
+      subtitle: 'EQUITY ACCESS',
+      description: 'Access to listed-market opportunities through established market participants, with a focus on timing, liquidity and counterparty alignment.',
+      tags: ['BLOCK TRANSACTIONS', 'HIGH LIQUIDITY', 'INSTITUTIONAL'],
     },
     {
       id: 'cat-02',
       num: '02',
       title: 'Unlisted',
       subtitle: 'PRIVATE ACCESS',
-      description: 'Proprietary secondary market access to high-growth unlisted enterprise shares before public visibility and mass coverage.',
+      description: 'Selective access to secondary-market opportunities in established and emerging unlisted businesses through relationship-led networks.',
       tags: ['LATE STAGE', 'SECONDARY SHARES', 'DISCREET'],
     },
     {
       id: 'cat-03',
       num: '03',
       title: 'Pre-IPO',
-      subtitle: 'OFF-MARKET DEALS',
-      description: 'Off-market anchor positions and early primary allocation blocks in prospective listing candidates nearing regulatory filings.',
-      tags: ['ANCHOR ROUNDS', 'PRIMARY ALLOCATION', 'GROWTH'],
+      subtitle: 'TRANSACTIONS',
+      description: 'Selective access to pre-IPO and private-market transactions through established networks, subject to transaction structure, eligibility and applicable regulations.',
+      tags: ['PRE-IPO', 'PRIVATE MARKETS', 'PRIMARY TRANSACTIONS'],
     },
     {
       id: 'cat-04',
       num: '04',
       title: 'PE / VC',
-      subtitle: 'PRIVATE EQUITY',
-      description: 'Special situation co-investments, founder liquidity events, and secondary syndicate transactions with aligned long-term partners.',
+      subtitle: 'PRIVATE MARKETS',
+      description: 'Transaction and access support across private equity, secondary transactions, founder liquidity events and selected special situations.',
       tags: ['CO-INVESTMENT', 'FOUNDER LIQUIDITY', 'SYNDICATES'],
     },
     {
       id: 'cat-05',
       num: '05',
       title: 'Wealth',
-      subtitle: 'CAPITAL FINDING',
-      description: 'Bespoke capital pairing for ultra-high-net-worth family offices, multi-family entities, and institutional capital allocators.',
+      subtitle: 'CAPITAL SOLUTIONS',
+      description: 'Connecting businesses, family offices, institutional investors and sophisticated market participants with relevant capital and transaction opportunities.',
       tags: ['FAMILY OFFICE', 'UHNW ACCESS', 'MANDATE FIT'],
     },
   ];
@@ -68,7 +68,7 @@ export const MarketCategories: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs md:text-sm text-[#242323]/70 max-w-md uppercase tracking-wider font-sans-editorial">
-            Direct access to structured liquidity across the full spectrum of market maturity.
+            Focused access to liquidity across listed, private and emerging-market opportunities.
           </p>
         </div>
       </div>

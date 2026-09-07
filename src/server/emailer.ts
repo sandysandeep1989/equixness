@@ -95,7 +95,7 @@ export async function sendContactEmail({ fullName, email, context }: SendEmailPa
 <body style="font-family: Arial, sans-serif; color: #111; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #F9F0E1;">
   <div style="background-color: #1A1919; color: #F7F0E3; border: 1px solid #74251F; padding: 24px; border-radius: 4px;">
     <h2 style="color: #F7F0E3; border-bottom: 2px solid #74251F; padding-bottom: 10px; margin-top: 0; font-size: 20px;">
-      New Contact Form Submission — Equinexx
+      New Contact Form Submission | Equinexx
     </h2>
     <table style="width: 100%; border-collapse: collapse; margin-top: 16px; color: #F7F0E3;">
       <tr><td style="padding: 8px 0; font-weight: 600; width: 110px; color: #ffd89a;">Name</td><td>${esc(fullName)}</td></tr>
@@ -126,7 +126,7 @@ export async function sendContactEmail({ fullName, email, context }: SendEmailPa
     <table style="width: 100%; border-collapse: collapse; color: #F7F0E3;">
       <tr><td style="padding: 6px 0; font-weight: 600; vertical-align: top; color: #ffd89a;">Message</td><td style="line-height: 1.6;">${esc(context).replace(/\n/g, '<br>')}</td></tr>
     </table>
-    <p style="margin-top: 32px; color: #aaa; font-weight: 500;">— The Equinexx Team</p>
+    <p style="margin-top: 32px; color: #aaa; font-weight: 500;">The Equinexx Team</p>
   </div>
 </body>
 </html>`;
@@ -137,13 +137,13 @@ export async function sendContactEmail({ fullName, email, context }: SendEmailPa
       from: `"Equinexx Contact" <${senderEmail}>`,
       to: NOTIFY_EMAILS.join(', '),
       replyTo: email,
-      subject: `New Enquiry: ${esc(fullName)} — Equinexx`,
+      subject: `New Enquiry: ${esc(fullName)} | Equinexx`,
       html: notificationHtml,
     }),
     transporter.sendMail({
       from: `"Equinexx" <${senderEmail}>`,
       to: email,
-      subject: "We've received your message — Equinexx",
+      subject: "We've received your message | Equinexx",
       html: confirmationHtml,
     }),
   ]);

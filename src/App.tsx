@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
@@ -10,8 +10,31 @@ import { FounderSection } from './components/FounderSection';
 import { CompletePlatform } from './components/CompletePlatform';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { LegalPage, LegalPageId } from './components/LegalPage';
+import { NAVIGATE_EVENT } from './lib/router';
+
+const LEGAL_ROUTES: Record<string, LegalPageId> = {
+  '/disclaimer': 'disclaimer',
+  '/privacy-policy': 'privacy-policy',
+  '/terms-of-use': 'terms-of-use',
+  '/cookie-policy': 'cookie-policy',
+};
 
 export default function App() {
+  const [route, setRoute] = useState<string>(window.location.pathname);
+
+  useEffect(() => {
+    const onNavigate = () => setRoute(window.location.pathname);
+    window.addEventListener(NAVIGATE_EVENT, onNavigate);
+    window.addEventListener('popstate', onNavigate);
+    return () => {
+      window.removeEventListener(NAVIGATE_EVENT, onNavigate);
+      window.removeEventListener('popstate', onNavigate);
+    };
+  }, []);
+
+  const legalPage = LEGAL_ROUTES[route.replace(/\/+$/, '') || '/'];
+
   const handleOpenContact = () => {
     const el = document.getElementById('contact-section');
     if (el) {
@@ -53,6 +76,11 @@ export default function App() {
       <Navigation onOpenContact={handleOpenContact} />
 
       {/* Main Content Sections */}
+      {legalPage ? (
+        <main>
+          <LegalPage page={legalPage} />
+        </main>
+      ) : (
       <main>
         {/* 01. Hero Section */}
         <Hero />
@@ -78,6 +106,7 @@ export default function App() {
         {/* 08. Contact Section & Editorial Form */}
         <ContactSection />
       </main>
+      )}
 
       {/* 09. Editorial Publication Footer */}
       <Footer />

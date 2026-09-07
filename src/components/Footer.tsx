@@ -1,15 +1,33 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
+import { navigate } from '../lib/router';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const goHome = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goToLegal = (e: React.MouseEvent, path: string) => {
+    e.preventDefault();
+    navigate(path);
+  };
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      // Navigate back to the homepage first (e.g. from a legal page), then scroll
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
     }
   };
 
@@ -26,22 +44,36 @@ export const Footer: React.FC = () => {
           {/* Logo & Tagline */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2">
-                 <img
-              src="/assets/equinexx-white.png"
-              alt="Equinexx Logo"
-              width={544}
-              height={148}
-              className="h-auto w-[150px] md:w-[190px] lg:w-[220px]"
-            />
-          
+              <a
+                href="/"
+                id="footer-logo-link"
+                onClick={goHome}
+                className="cursor-pointer"
+              >
+                <img
+                  src="/assets/equinexx-white.png"
+                  alt="Equinexx Logo"
+                  width={544}
+                  height={148}
+                  className="h-auto w-[150px] md:w-[190px] lg:w-[220px]"
+                />
+              </a>
             </div>
 
             <p
               id="footer-tagline"
               className="text-xs sm:text-sm font-medium tracking-[0.2em] text-[#F7F0E3]/60 uppercase font-sans-editorial"
             >
-              Built for focused work
+              Built on trust, driven by execution
             </p>
+
+            {/* Legal Entity Details */}
+            <div id="footer-legal-entity" className="pt-4 space-y-1.5 text-[11px] font-mono text-[#F7F0E3]/50 leading-relaxed">
+              <p className="text-[#F7F0E3]/70 font-bold tracking-wider">EQUINEXX WOLFEX LLP</p>
+              <p>LLPIN: ACS-6782</p>
+              <p>GST No.: 07AAMFE5407B1ZR</p>
+              <p>Registered Office: A-30, Anand Vihar, Delhi - 110092</p>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -86,6 +118,55 @@ export const Footer: React.FC = () => {
                   >
                     CONTACT
                   </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Legal Links */}
+            <div className="space-y-4">
+              <span className="text-[10px] font-mono tracking-[0.25em] text-[#74251F] uppercase font-bold block">
+                LEGAL
+              </span>
+              <ul className="space-y-2.5">
+                <li>
+                  <a
+                    id="footer-link-disclaimer"
+                    href="/disclaimer"
+                    onClick={(e) => goToLegal(e, '/disclaimer')}
+                    className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
+                  >
+                    DISCLAIMER
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="footer-link-privacy"
+                    href="/privacy-policy"
+                    onClick={(e) => goToLegal(e, '/privacy-policy')}
+                    className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
+                  >
+                    PRIVACY POLICY
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="footer-link-terms"
+                    href="/terms-of-use"
+                    onClick={(e) => goToLegal(e, '/terms-of-use')}
+                    className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
+                  >
+                    TERMS OF USE
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="footer-link-cookies"
+                    href="/cookie-policy"
+                    onClick={(e) => goToLegal(e, '/cookie-policy')}
+                    className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
+                  >
+                    COOKIE POLICY
+                  </a>
                 </li>
               </ul>
             </div>

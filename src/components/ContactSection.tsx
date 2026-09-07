@@ -92,7 +92,7 @@ export const ContactSection: React.FC = () => {
   };
 
   const principles = [
-    'Direct access. No intermediaries',
+    'Direct access. Focused execution.',
     'Conversations based on relevance, not volume',
     'Discreet, relationship-led engagement',
   ];
@@ -127,7 +127,7 @@ export const ContactSection: React.FC = () => {
                 id="contact-supporting-copy"
                 className="text-xs sm:text-sm md:text-base leading-relaxed text-[#F7F0E3]/80 uppercase tracking-wide font-sans-editorial pt-2"
               >
-                Share your intent, requirement, or opportunity — and we’ll engage where alignment exists.
+                Share your intent, requirement, or opportunity, and we’ll engage where alignment exists.
               </p>
             </div>
 

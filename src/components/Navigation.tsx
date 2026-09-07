@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { navigate } from '../lib/router';
 
 interface NavigationProps {
   onOpenContact?: () => void;
@@ -25,18 +26,22 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenContact }) => {
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
+    if (!element) {
+      // Navigate back to the homepage first (e.g. from a legal page), then scroll
+      navigate('/');
+      setTimeout(() => scrollToSection(id), 150);
+      return;
     }
+    const offset = 80;
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elementRect = element.getBoundingClientRect().top;
+    const elementPosition = elementRect - bodyRect;
+    const offsetPosition = elementPosition - offset;
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth',
+    });
   };
 
   return (
@@ -52,11 +57,14 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenContact }) => {
         <div className="w-full max-w-[1720px] mx-auto px-6 md:px-12 lg:px-20 xl:px-[100px] flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#"
+            href="/"
             id="nav-logo"
             className="group flex items-center text-[#242323] transition-colors"
             onClick={(e) => {
               e.preventDefault();
+              setMobileMenuOpen(false);
+              // Leave any legal page (e.g. /cookie-policy) and return to the homepage
+              navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >

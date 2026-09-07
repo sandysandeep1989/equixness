@@ -107,7 +107,7 @@ export const Hero: React.FC = () => {
               id="hero-supporting-copy"
               className="text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-[0.06em] sm:tracking-[0.08em] leading-relaxed text-[#242323]/85 uppercase font-sans-editorial"
             >
-              WE OPERATE AT THE INTERSECTION OF RELATIONSHIPS, CAPITAL, AND MARKET ACCESS — ENABLING PARTICIPATION IN OPPORTUNITIES THAT ARE OFTEN OUT OF REACH.
+              WE OPERATE AT THE INTERSECTION OF RELATIONSHIPS, CAPITAL AND MARKET ACCESS, CONNECTING BUSINESSES, INSTITUTIONS AND QUALIFIED PARTICIPANTS WITH RELEVANT OPPORTUNITIES AND TRANSACTIONS.
             </p>
           </motion.div>
 

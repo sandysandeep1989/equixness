@@ -7,19 +7,19 @@ export const WhatWeValue: React.FC = () => {
     {
       number: '01',
       heading: 'Access',
-      copy: 'Real opportunities don’t circulate — they are shared selectively. We value access that is earned, not distributed.',
+      copy: 'Meaningful transactions are built through the right relationships. We value access that is earned, relevant and aligned.',
       position: 'lg:col-span-5 lg:col-start-1',
     },
     {
       number: '02',
       heading: 'Alignment',
-      copy: 'The right capital meets the right opportunity at the right moment. We value fit over volume — always.',
+      copy: 'The right capital meets the right opportunity at the right moment. We value fit over volume, always.',
       position: 'lg:col-span-5 lg:col-start-8 lg:mt-24',
     },
     {
       number: '03',
       heading: 'Precision',
-      copy: 'In markets, timing and structure define outcomes. We operate with clarity, speed, and exact execution.',
+      copy: 'In markets, timing and structure define outcomes. We operate with clarity, speed and exact execution.',
       position: 'lg:col-span-5 lg:col-start-5 lg:mt-16',
     },
   ];

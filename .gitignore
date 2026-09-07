@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Internal compliance change notes (not for repo)
+CHANGES-NOTES.md

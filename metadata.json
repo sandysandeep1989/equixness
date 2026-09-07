@@ -1,6 +1,6 @@
 {
   "name": "Equinexx",
-  "description": "Where Capital Meets Execution — Contemporary editorial-finance platform operating at the intersection of relationships, capital, and market access.",
+  "description": "Where Capital Meets Execution: Contemporary editorial-finance platform operating at the intersection of relationships, capital and market access.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

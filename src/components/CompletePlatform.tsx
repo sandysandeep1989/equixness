@@ -8,44 +8,44 @@ export const CompletePlatform: React.FC = () => {
   const modules: PlatformModule[] = [
     {
       num: 'I',
-      heading: 'Listed Equity Execution',
+      heading: 'Listed Equity Access',
       description:
-        'Executing In Listed Markets At Scale — Where Timing, Liquidity, And Counterparty Alignment Define Outcomes. Trades Are Completed With Precision, Not Impact.',
-      tags: ['LISTED EQUITIES', 'BLOCK DEALS', 'INSTITUTIONAL SCALE'],
+        'Access to listed-market opportunities where timing, liquidity and counterparty alignment define outcomes. Transactions are coordinated with precision, with a focus on timing, liquidity and counterparty alignment.',
+      tags: ['LISTED EQUITIES', 'BLOCK TRANSACTIONS', 'INSTITUTIONAL SCALE'],
     },
     {
       num: 'II',
-      heading: 'Unlisted & Private Equity',
+      heading: 'Unlisted & Private Markets',
       description:
-        'Access To Private And Unlisted Opportunities Through Networks That Operate Ahead Of Public Visibility. Deals Exist Here Before They Surface Elsewhere.',
-      tags: ['PRIVATE EQUITY', 'UNLISTED', 'OFF MARKET'],
+        'Access to private and unlisted opportunities through networks that operate ahead of public visibility. Selected transactions are identified through established relationships and relevant market participants.',
+      tags: ['PRIVATE MARKETS', 'UNLISTED', 'OFF-MARKET'],
     },
     {
       num: 'III',
-      heading: 'Pre-IPO Access',
+      heading: 'Pre-IPO Transactions',
       description:
-        'Participation At The Stage Where Access Is Defined By Presence — Not Applications. Entry Happens Before The Market Arrives.',
-      tags: ['PRE-IPO', 'EARLY ENTRY', 'PRIMARY MARKET'],
+        'Access shaped by relationships, timing and transaction readiness. Selective participation in pre-IPO and private-market transactions is subject to transaction structure, eligibility and applicable regulations.',
+      tags: ['PRE-IPO', 'PRIVATE MARKETS', 'PRIMARY TRANSACTIONS'],
     },
     {
       num: 'IV',
-      heading: 'Wealth & Capital Access',
+      heading: 'Capital & Market Access',
       description:
-        'Aligning The Right Capital With The Right Opportunity — Across Individual And Institutional Mandates. Fit Matters More Than Volume.',
+        'Connecting businesses, institutional capital, family offices and sophisticated market participants with relevant opportunities across listed and private markets.',
       tags: ['WEALTH', 'HNI', 'PLACEMENT'],
     },
     {
       num: 'V',
       heading: 'Deal Facilitation',
       description:
-        'Structuring And Coordinating Transactions That Require Trust, Discretion, And Alignment Across Participants. Ensuring Both Sides Move Together — Until Completion.',
+        'Structuring and coordinating transactions that require trust, discretion and alignment across participants. Coordinating stakeholders, documentation and transaction processes through to completion.',
       tags: ['M&A ADJACENT', 'CORPORATE', 'CROSS-PARTICIPANT'],
     },
     {
       num: 'VI',
       heading: 'Capital Flow Intelligence',
       description:
-        'Tracking Where Meaningful Capital Is Positioning — Across Institutions, Large Participants, And Block Activity. Insight Before Visibility.',
+        'Tracking where relevant capital is moving across institutions, large participants and market activity. Insight before visibility.',
       tags: ['INSTITUTIONAL FLOW', 'WHALE TRACKING', 'PARTICIPANTS'],
     },
   ];
@@ -75,7 +75,7 @@ export const CompletePlatform: React.FC = () => {
               id="platform-grid-subheading"
               className="text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#74251F] uppercase max-w-md font-sans-editorial"
             >
-              A Relationship-Driven Flow Built On Timing, Trust, And Access.
+              A Relationship-Driven Flow Built On Timing, Trust And Access.
             </p>
           </div>
         </div>

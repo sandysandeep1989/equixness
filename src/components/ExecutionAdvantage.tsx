@@ -45,19 +45,31 @@ export const ExecutionAdvantage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-normal leading-[1.02] tracking-tight text-[#242323] mb-8 sm:mb-10"
+              className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-normal leading-[1.02] tracking-tight text-[#242323] mb-4 sm:mb-5"
             >
               Faster Execution<br />Cycles
             </motion.h2>
 
-            {/* Metric Display: 60–100% From opportunity to participation */}
+            {/* Supporting copy */}
+            <motion.p
+              id="advantage-supporting-copy"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#74251F] uppercase font-sans-editorial mb-8 sm:mb-10"
+            >
+              From opportunity to participation.
+            </motion.p>
+
+            {/* Metric Display: 60–100% Potentially Broader Market Access */}
             <motion.div
               id="advantage-metric-row"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-baseline text-left gap-x-2 sm:gap-x-4 gap-y-3 mb-14 sm:mb-16"
+              className="flex flex-wrap items-baseline text-left gap-x-2 sm:gap-x-4 gap-y-3 mb-4"
             >
               {/* Increased 60– font size, noticeably smaller than 100%, aligned on same baseline */}
               <span className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.25rem] font-bold text-[#74251F] leading-none tracking-tight select-none">
@@ -71,9 +83,21 @@ export const ExecutionAdvantage: React.FC = () => {
 
               {/* Description - Bottom-aligned with baseline of 60-100 */}
               <span className="font-heading text-base sm:text-lg md:text-xl text-[#242323] leading-snug font-medium max-w-[210px] pl-2 sm:pl-3 pb-0 inline-block">
-                From opportunity to participation
+                Potentially Broader Market Access
               </span>
             </motion.div>
+
+            {/* Indicative estimate footnote (directly below the statistic) */}
+            <motion.p
+              id="advantage-metric-footnote"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[10px] sm:text-[11px] italic leading-relaxed text-[#242323]/60 max-w-lg mb-14 sm:mb-16 font-sans-editorial"
+            >
+              Indicative estimate based on network reach and accessibility. Actual access may vary by transaction, participant and market conditions.
+            </motion.p>
 
             {/* Comparison Grid Table Chart */}
             <div id="traditional-vs-equinexx-chart" className="w-full relative mt-4 border-t border-[#242323]/15">
