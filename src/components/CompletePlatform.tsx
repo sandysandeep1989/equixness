@@ -38,7 +38,7 @@ export const CompletePlatform: React.FC = () => {
       num: 'V',
       heading: 'Deal Facilitation',
       description:
-        'Structuring and coordinating transactions that require trust, discretion and alignment across participants. Coordinating stakeholders, documentation and transaction processes through to completion.',
+        'Structuring and coordinating transactions that require trust, discretion and alignment across participants. Coordinating Investors, documentation and transaction processes through to completion.',
       tags: ['M&A ADJACENT', 'CORPORATE', 'CROSS-PARTICIPANT'],
     },
     {

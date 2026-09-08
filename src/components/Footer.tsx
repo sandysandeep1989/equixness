@@ -69,10 +69,9 @@ export const Footer: React.FC = () => {
 
             {/* Legal Entity Details */}
             <div id="footer-legal-entity" className="pt-4 space-y-1.5 text-[11px] font-mono text-[#F7F0E3]/50 leading-relaxed">
-              <p className="text-[#F7F0E3]/70 font-bold tracking-wider">EQUINEXX WOLFEX LLP</p>
-              <p>LLPIN: ACS-6782</p>
-              <p>GST No.: 07AAMFE5407B1ZR</p>
-              <p>Registered Office: A-30, Anand Vihar, Delhi - 110092</p>
+              <p className="text-[#F7F0E3]/70 font-bold tracking-wider">EQUINEX WOLFEX LLP</p>
+             
+              <p>Location: Delhi | Dubai</p>
             </div>
           </div>
 
@@ -193,7 +192,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Tier: Copyright, Attribution, Legal */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#F7F0E3]/50">
           <div className="flex items-center gap-2">
-            <span id="footer-copyright">©2026 Equinexx.</span>
+            <span id="footer-copyright">©2026 EQUINEX WOLFEX LLP.</span>
             <span>All rights reserved.</span>
           </div>
 
