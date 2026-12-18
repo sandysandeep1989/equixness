@@ -9,47 +9,47 @@ export const MarketCategories: React.FC = () => {
     {
       id: 'cat-01',
       num: '01',
-      title: 'Listed',
-      subtitle: 'EQUITY ACCESS',
-      description: 'Access to listed-market opportunities through established market participants, with a focus on timing, liquidity and counterparty alignment.',
+      title: 'Listed Equities',
+      subtitle: 'OUR CORE',
+      description: 'We trade the listed market every session, acting on market-moving news and our own technical framework, and offer blockdeal facilitation.',
       tags: ['BLOCK TRANSACTIONS', 'HIGH LIQUIDITY', 'INSTITUTIONAL'],
     },
-    {
-      id: 'cat-02',
-      num: '02',
-      title: 'Unlisted',
-      subtitle: 'PRIVATE ACCESS',
-      description: 'Selective access to secondary-market opportunities in established and emerging unlisted businesses through relationship-led networks.',
-      tags: ['LATE STAGE', 'SECONDARY SHARES', 'DISCREET'],
-    },
+    // {
+    //   id: 'cat-02',
+    //   num: '02',
+    //   title: 'Unlisted',
+    //   subtitle: 'PRIVATE ACCESS',
+    //   description: 'Selective access to secondary-market opportunities in established and emerging unlisted businesses through relationship-led networks.',
+    //   tags: ['LATE STAGE', 'SECONDARY SHARES', 'DISCREET'],
+    // },
     {
       id: 'cat-03',
-      num: '03',
-      title: 'Pre-IPO',
-      subtitle: 'TRANSACTIONS',
-      description: 'Selective access to pre-IPO and private-market transactions through established networks, subject to transaction structure, eligibility and applicable regulations.',
+      num: '02',
+      title: 'IPOs & Pre-IPO',
+      subtitle: 'GOING PUBLIC',
+      description: 'SME and Main Board IPOs for companies ready to list, and pre-IPO rounds for those getting there. For eligible investors, access before the listing.',
       tags: ['PRE-IPO', 'PRIVATE MARKETS', 'PRIMARY TRANSACTIONS'],
     },
     {
       id: 'cat-04',
-      num: '04',
-      title: 'PE / VC',
-      subtitle: 'PRIVATE MARKETS',
-      description: 'Transaction and access support across private equity, secondary transactions, founder liquidity events and selected special situations.',
+      num: '03',
+      title: 'Fundraising & Private Equity',
+      subtitle: 'RAISING CAPITAL',
+      description: 'Preferential issues, rights issues, QIP, private placements and private equity, matched with the right investors.',
       tags: ['CO-INVESTMENT', 'FOUNDER LIQUIDITY', 'SYNDICATES'],
     },
-    {
-      id: 'cat-05',
-      num: '05',
-      title: 'Wealth',
-      subtitle: 'CAPITAL SOLUTIONS',
-      description: 'Connecting businesses, family offices, institutional investors and sophisticated market participants with relevant capital and transaction opportunities.',
-      tags: ['FAMILY OFFICE', 'UHNW ACCESS', 'MANDATE FIT'],
-    },
+    // {
+    //   id: 'cat-05',
+    //   num: '05',
+    //   title: 'Wealth',
+    //   subtitle: 'CAPITAL SOLUTIONS',
+    //   description: 'Connecting businesses, family offices, institutional investors and sophisticated market participants with relevant capital and transaction opportunities.',
+    //   tags: ['FAMILY OFFICE', 'UHNW ACCESS', 'MANDATE FIT'],
+    // },
   ];
 
-  const [hoveredId, setHoveredId] = useState<string | null>('cat-01');
-  const [mobileExpandedId, setMobileExpandedId] = useState<string>('cat-01');
+  const [hoveredId, setHoveredId] = useState<string | null>(categories[0]?.id ?? null);
+  const [mobileExpandedId, setMobileExpandedId] = useState<string>(categories[0]?.id ?? '');
 
   return (
     <section
@@ -61,14 +61,14 @@ export const MarketCategories: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="mb-4">
-              <SectionTag label="MARKETS" />
+              <SectionTag label="WHAT WE DO" />
             </div>
             <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal text-[#242323] tracking-tight">
-              Market Categories
+             Every Capital Need. One Desk.
             </h2>
           </div>
           <p className="text-xs md:text-sm text-[#242323]/70 max-w-md uppercase tracking-wider font-sans-editorial">
-            Focused access to liquidity across listed, private and emerging-market opportunities.
+            LISTED MARKETS AT THE CORE. IPOS, PRE-IPO AND CAPITAL RAISING AROUND IT.
           </p>
         </div>
       </div>
@@ -76,7 +76,10 @@ export const MarketCategories: React.FC = () => {
       {/* Main Body Content (Cards Only) - Full width, flush with page edges */}
       <div className="w-full">
         {/* Desktop Horizontal Editorial System */}
-        <div className="hidden lg:grid lg:grid-cols-5 w-full border-t border-b border-[#74251F]/20 divide-x divide-[#74251F]/20 min-h-[480px]">
+        <div
+          onMouseLeave={() => setHoveredId(categories[0]?.id ?? null)}
+          className="hidden lg:flex lg:justify-center w-full border-t border-b border-[#74251F]/20 divide-x divide-[#74251F]/20 min-h-[480px]"
+        >
           {categories.map((cat) => {
             const isHovered = hoveredId === cat.id;
 
@@ -85,7 +88,7 @@ export const MarketCategories: React.FC = () => {
                 key={cat.id}
                 id={`market-cat-${cat.num}`}
                 onMouseEnter={() => setHoveredId(cat.id)}
-                className={`relative p-8 xl:p-10 flex flex-col justify-between transition-all duration-500 cursor-pointer overflow-hidden ${
+                className={`relative flex-1 min-w-0 p-8 xl:p-10 flex flex-col justify-between transition-all duration-500 cursor-pointer overflow-hidden ${
                   isHovered
                     ? 'bg-[#74251F] text-[#F7F0E3]'
                     : 'bg-[#F7F0E3] text-[#242323] hover:bg-[#74251F]/5'

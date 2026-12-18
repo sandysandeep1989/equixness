@@ -23,5 +23,8 @@ export interface ValueItem {
 export interface ContactFormData {
   fullName: string;
   email: string;
+  countryCode: string;
+  phone: string;
+  intent: string;
   context: string;
 }

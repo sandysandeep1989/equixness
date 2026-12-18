@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Mail, Phone, User, CheckCircle2, Shield, AlertCircle } from 'lucide-react';
+import { ArrowRight, Mail, Phone, User, CheckCircle2, Shield, AlertCircle, MapPin, MessageCircle, ChevronDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { ContactFormData } from '../types';
 import { SectionTag } from './SectionTag';
@@ -8,8 +8,31 @@ import { SectionTag } from './SectionTag';
 interface FormErrors {
   fullName?: string;
   email?: string;
+  phone?: string;
+  intent?: string;
   context?: string;
 }
+
+const INTENT_OPTIONS = [
+  'Take my company public',
+  'Raise capital',
+  'Invest',
+  'Talk listed markets',
+] as const;
+
+const COUNTRY_CODES = [
+  { short: 'IN', code: '+91' },
+  { short: 'AE', code: '+971' },
+  { short: 'US', code: '+1' },
+  { short: 'UK', code: '+44' },
+  { short: 'SG', code: '+65' },
+  { short: 'HK', code: '+852' },
+  { short: 'AU', code: '+61' },
+  { short: 'CH', code: '+41' },
+  { short: 'DE', code: '+49' },
+  { short: 'JP', code: '+81' },
+  { short: 'SA', code: '+966' },
+] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,6 +44,7 @@ function validateForm(form: ContactFormData): FormErrors {
   } else if (!EMAIL_RE.test(form.email.trim())) {
     errors.email = 'Enter a valid email address';
   }
+  if (!form.intent.trim()) errors.intent = 'Please select an option';
   if (!form.context.trim()) errors.context = 'Message is required';
   return errors;
 }
@@ -28,6 +52,9 @@ function validateForm(form: ContactFormData): FormErrors {
 const EMPTY_FORM: ContactFormData = {
   fullName: '',
   email: '',
+  countryCode: '+91',
+  phone: '',
+  intent: '',
   context: '',
 };
 
@@ -36,12 +63,40 @@ export const ContactSection: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [intentOpen, setIntentOpen] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
+  const countryRef = useRef<HTMLDivElement>(null);
+  const intentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+        setCountryOpen(false);
+      }
+      if (intentRef.current && !intentRef.current.contains(e.target as Node)) {
+        setIntentOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCountryOpen(false);
+        setIntentOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const selectedCountry =
+    COUNTRY_CODES.find((c) => c.code === formData.countryCode) || COUNTRY_CODES[0];
+
+  const setFieldValue = (name: keyof ContactFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
-
-    // Clear the error for the field being edited
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -49,6 +104,13 @@ export const ContactSection: React.FC = () => {
         return next;
       });
     }
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFieldValue(name as keyof ContactFormData, value);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -65,10 +127,22 @@ export const ContactSection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
+      const metaLines = [
+        formData.intent ? `I want to: ${formData.intent}` : '',
+        formData.phone.trim() ? `Phone: ${formData.countryCode} ${formData.phone.trim()}` : '',
+      ].filter(Boolean);
+
+      const enrichedContext = metaLines.length
+        ? `${metaLines.join('\n')}\n\n${formData.context}`
+        : formData.context;
+
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          context: enrichedContext,
+        }),
       });
 
       const data = await res.json();
@@ -92,9 +166,9 @@ export const ContactSection: React.FC = () => {
   };
 
   const principles = [
-    'Direct access. Focused execution.',
-    'Conversations based on relevance, not volume',
-    'Discreet, relationship-led engagement',
+    'Access earned through the right relationships.',
+    'Fit over volume, always.',
+    'Discreet from first call to closing.',
   ];
 
   return (
@@ -117,9 +191,13 @@ export const ContactSection: React.FC = () => {
                 id="contact-main-heading"
                 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight"
               >
-                Get In Touch With{' '}
+                {/* Get In Touch With{' '}
                 <span className="text-[#ffd89a] font-bold block sm:inline">
                   Equinexx Team
+                </span> */}
+                Let's{' '}
+                <span className="text-[#ffd89a] font-bold block sm:inline">
+                  Talk
                 </span>
               </h2>
 
@@ -127,7 +205,7 @@ export const ContactSection: React.FC = () => {
                 id="contact-supporting-copy"
                 className="text-xs sm:text-sm md:text-base leading-relaxed text-[#F7F0E3]/80 uppercase tracking-wide font-sans-editorial pt-2"
               >
-                Share your intent, requirement, or opportunity, and we’ll engage where alignment exists.
+                Tell me what you're working on. If there's a fit, you'll hear from me directly.
               </p>
             </div>
 
@@ -140,9 +218,9 @@ export const ContactSection: React.FC = () => {
                 {principles.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-center gap-3 text-xs sm:text-sm font-medium tracking-wider text-[#F7F0E3]/90 uppercase font-sans-editorial"
+                    className="flex items-start gap-3 text-xs sm:text-sm font-medium tracking-wider text-[#F7F0E3]/90 uppercase font-sans-editorial"
                   >
-                    <span className="w-1.5 h-1.5 bg-[#74251F] rounded-full" />
+                    <span className="w-1.5 h-1.5 mt-1.5 shrink-0 bg-[#74251F] rounded-full" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -190,6 +268,27 @@ export const ContactSection: React.FC = () => {
                     aryan@equinexx.in
                   </a>
                 </div>
+
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-4 h-4 text-[#F9F0E1]" />
+                  <span id="contact-locations" className="text-sm text-[#F7F0E3]/80 font-mono">
+                    Delhi NCR · Dubai
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-[#F7F0E3]/10">
+                <a
+                  id="contact-whatsapp-btn"
+                  href="https://wa.me/918875133155"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-[#242323] hover:bg-[#74251F] text-[#F7F0E3] text-[11px] font-mono font-semibold tracking-[0.18em] uppercase border border-[#F7F0E3]/20 hover:border-[#74251F] transition-all duration-300"
+                >
+                  <MessageCircle className="w-4 h-4 text-emerald-400 group-hover:text-[#F7F0E3] transition-colors" />
+                  <span>Message on WhatsApp</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
               </div>
             </div>
           </div>
@@ -299,6 +398,174 @@ export const ContactSection: React.FC = () => {
                         <p id="err-email" className="flex items-center gap-1.5 text-xs text-red-400 font-sans-editorial pt-1">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.email}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Phone */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="field-phone"
+                        className="block text-[11px] font-mono uppercase tracking-widest text-[#F7F0E3]/70"
+                      >
+                        Phone
+                      </label>
+                      <div className="flex gap-2">
+                        <div ref={countryRef} className="relative shrink-0">
+                          <button
+                            id="field-countryCode"
+                            type="button"
+                            aria-label="Country code"
+                            aria-expanded={countryOpen}
+                            onClick={() => {
+                              setCountryOpen((prev) => !prev);
+                              setIntentOpen(false);
+                            }}
+                            className={`h-full flex items-center gap-2.5 bg-[#242323] border ${
+                              countryOpen ? 'border-[#74251F]' : 'border-[#F7F0E3]/20 hover:border-[#F7F0E3]/40'
+                            } focus:border-[#74251F] focus:outline-none px-4 py-4 text-sm text-[#F7F0E3] font-mono transition-colors cursor-pointer`}
+                          >
+                            <span>
+                              {selectedCountry.short} {selectedCountry.code}
+                            </span>
+                            <ChevronDown
+                              className={`w-3.5 h-3.5 text-[#F7F0E3]/60 transition-transform duration-200 ${
+                                countryOpen ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+
+                          <AnimatePresence>
+                            {countryOpen && (
+                              <motion.div
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.15 }}
+                                role="listbox"
+                                aria-label="Country codes"
+                                className="absolute left-0 top-full mt-1 w-36 max-h-56 overflow-y-auto bg-[#1A1919] border border-[#F7F0E3]/20 shadow-2xl z-30 divide-y divide-[#F7F0E3]/10"
+                              >
+                                {COUNTRY_CODES.map((c) => {
+                                  const isSelected = c.code === formData.countryCode;
+                                  return (
+                                    <button
+                                      key={`${c.short}-${c.code}`}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={isSelected}
+                                      onClick={() => {
+                                        setFieldValue('countryCode', c.code);
+                                        setCountryOpen(false);
+                                      }}
+                                      className={`w-full px-4 py-2.5 text-left text-xs font-mono flex items-center justify-between transition-colors cursor-pointer ${
+                                        isSelected
+                                          ? 'bg-[#74251F] text-[#F7F0E3] font-semibold'
+                                          : 'text-[#F7F0E3]/80 hover:bg-[#74251F]/20 hover:text-[#F7F0E3]'
+                                      }`}
+                                    >
+                                      <span>{c.short}</span>
+                                      <span className={isSelected ? 'text-[#F7F0E3]' : 'text-[#F7F0E3]/60'}>
+                                        {c.code}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                        <input
+                          id="field-phone"
+                          name="phone"
+                          type="tel"
+                          placeholder="Enter phone number"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          autoComplete="tel-national"
+                          className="w-full min-w-0 bg-[#242323] border border-[#F7F0E3]/20 focus:border-[#74251F] focus:outline-none p-4 text-sm text-[#F7F0E3] placeholder:text-[#F7F0E3]/30 transition-colors font-sans-editorial"
+                        />
+                      </div>
+                    </div>
+
+                    {/* I want to */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="field-intent"
+                        className="block text-[11px] font-mono uppercase tracking-widest text-[#F7F0E3]/70"
+                      >
+                        I want to
+                      </label>
+                      <div ref={intentRef} className="relative">
+                        <button
+                          id="field-intent"
+                          type="button"
+                          aria-expanded={intentOpen}
+                          aria-invalid={!!errors.intent}
+                          aria-describedby={errors.intent ? 'err-intent' : undefined}
+                          onClick={() => {
+                            setIntentOpen((prev) => !prev);
+                            setCountryOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between bg-[#242323] border ${
+                            errors.intent
+                              ? 'border-red-500/80 focus:border-red-500'
+                              : intentOpen
+                              ? 'border-[#74251F]'
+                              : 'border-[#F7F0E3]/20 hover:border-[#F7F0E3]/40 focus:border-[#74251F]'
+                          } focus:outline-none p-4 text-sm transition-colors font-sans-editorial cursor-pointer ${
+                            formData.intent ? 'text-[#F7F0E3]' : 'text-[#F7F0E3]/30'
+                          }`}
+                        >
+                          <span>{formData.intent || 'Select an option'}</span>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#F7F0E3]/50 transition-transform duration-200 ${
+                              intentOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence>
+                          {intentOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -4 }}
+                              transition={{ duration: 0.15 }}
+                              role="listbox"
+                              aria-label="I want to options"
+                              className="absolute left-0 top-full mt-1 w-full bg-[#1A1919] border border-[#F7F0E3]/20 shadow-2xl z-30 divide-y divide-[#F7F0E3]/10"
+                            >
+                              {INTENT_OPTIONS.map((option) => {
+                                const isSelected = formData.intent === option;
+                                return (
+                                  <button
+                                    key={option}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={isSelected}
+                                    onClick={() => {
+                                      setFieldValue('intent', option);
+                                      setIntentOpen(false);
+                                    }}
+                                    className={`w-full px-4 py-3 text-left text-sm font-sans-editorial transition-colors cursor-pointer ${
+                                      isSelected
+                                        ? 'bg-[#74251F] text-[#F7F0E3] font-medium'
+                                        : 'text-[#F7F0E3]/80 hover:bg-[#74251F]/20 hover:text-[#F7F0E3]'
+                                    }`}
+                                  >
+                                    {option}
+                                  </button>
+                                );
+                              })}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                      {errors.intent && (
+                        <p id="err-intent" className="flex items-center gap-1.5 text-xs text-red-400 font-sans-editorial pt-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.intent}</span>
                         </p>
                       )}
                     </div>
