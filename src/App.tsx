@@ -2,8 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
+import { FoundersNote } from './components/FoundersNote';
+import { OurNetwork } from './components/OurNetwork';
 import { ExecutionAdvantage } from './components/ExecutionAdvantage';
 import { MarketCategories } from './components/MarketCategories';
+import { HowItWorks } from './components/HowItWorks';
 import { PlatformIntro } from './components/PlatformIntro';
 import { WhatWeValue } from './components/WhatWeValue';
 import { FounderSection } from './components/FounderSection';
@@ -85,14 +88,23 @@ export default function App() {
         {/* 01. Hero Section */}
         <Hero />
 
+        {/* 01b. Founder's Note */}
+        <FoundersNote />
+
+        {/* 02. Our Network */}
+        <OurNetwork />
+
         {/* 02. Execution Advantage Section */}
-        <ExecutionAdvantage />
+        {/* <ExecutionAdvantage /> */}
 
         {/* 03. Market Categories */}
         <MarketCategories />
 
+        {/* 03b. How It Works */}
+        {/* <HowItWorks /> */}
+
         {/* 04. Platform Introduction (Oversized ACCESS, NETWORK, TIMING, EXECUTION) */}
-        <PlatformIntro />
+        {/* <PlatformIntro /> */}
 
         {/* 05. What We Value When Capital Is At Stake */}
         <WhatWeValue />
@@ -101,7 +113,7 @@ export default function App() {
         <FounderSection />
 
         {/* 07. A Complete Equinexx Platform (3x2 Editorial Grid) */}
-        <CompletePlatform />
+        {/* <CompletePlatform /> */}
 
         {/* 08. Contact Section & Editorial Form */}
         <ContactSection />

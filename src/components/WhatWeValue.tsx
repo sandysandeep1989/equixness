@@ -6,21 +6,23 @@ export const WhatWeValue: React.FC = () => {
   const values = [
     {
       number: '01',
-      heading: 'Access',
-      copy: 'Meaningful transactions are built through the right relationships. We value access that is earned, relevant and aligned.',
+      heading: 'Tell us the requirement.',
       position: 'lg:col-span-5 lg:col-start-1',
     },
     {
       number: '02',
-      heading: 'Alignment',
-      copy: 'The right capital meets the right opportunity at the right moment. We value fit over volume, always.',
-      position: 'lg:col-span-5 lg:col-start-8 lg:mt-24',
+      heading: 'We bring in the right partner.',
+      position: 'lg:col-span-5 lg:col-start-8 lg:mt-20',
     },
     {
       number: '03',
-      heading: 'Precision',
-      copy: 'In markets, timing and structure define outcomes. We operate with clarity, speed and exact execution.',
-      position: 'lg:col-span-5 lg:col-start-5 lg:mt-16',
+      heading: 'We structure the deal.',
+      position: 'lg:col-span-5 lg:col-start-1 lg:mt-12',
+    },
+    {
+      number: '04',
+      heading: 'We stay till closing.',
+      position: 'lg:col-span-5 lg:col-start-8 lg:mt-32',
     },
   ];
 
@@ -51,7 +53,7 @@ export const WhatWeValue: React.FC = () => {
       <div className="relative z-10 max-w-[1720px] mx-auto">
         {/* Minimal Section Tag */}
         <div className="flex justify-center mb-10 sm:mb-14">
-          <SectionTag label="VALUES" theme="dark" />
+          <SectionTag label="HOW IT WORKS" theme="dark" />
         </div>
 
         {/* Central Monumental Headline */}
@@ -64,12 +66,9 @@ export const WhatWeValue: React.FC = () => {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] font-normal leading-[1.04] tracking-tight text-white"
           >
-            What We Value
+            From First Call
             <span className="block font-sans not-italic font-normal text-white mt-1 sm:mt-2">
-              When Capital Is At
-            </span>
-            <span className="block font-sans not-italic font-normal text-white">
-              Stake:
+              to Closing.
             </span>
           </motion.h2>
         </div>
@@ -97,21 +96,13 @@ export const WhatWeValue: React.FC = () => {
                 {val.number}
               </span>
 
-              {/* Bold Title (Access, Alignment, Precision) */}
+              {/* Bold Step Title */}
               <h3
                 id={`value-title-${val.number}`}
                 className="font-heading text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-white tracking-tight leading-tight mb-4"
               >
                 {val.heading}
               </h3>
-
-              {/* Editorial Description */}
-              <p
-                id={`value-copy-${val.number}`}
-                className="text-sm sm:text-base md:text-[1.05rem] text-[#F4EEE5]/80 leading-relaxed font-sans-editorial max-w-md"
-              >
-                {val.copy}
-              </p>
             </motion.div>
           ))}
         </div>

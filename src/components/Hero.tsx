@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { SectionTag } from './SectionTag';
-import { HeroGlobe } from './HeroGlobe';
+// import { HeroGlobe } from './HeroGlobe';
+import { HeroNetworkConstellation } from './HeroNetworkConstellation';
 
 export const Hero: React.FC = () => {
   const scrollToContact = () => {
@@ -38,8 +39,9 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="mb-6 sm:mb-8"
         >
-          <SectionTag label="OVERVIEW" />
+          <SectionTag label="BOUTIQUE CAPITAL MARKETS FIRM" /> 
         </motion.div>
+        {/* BOUTIQUE CAPITAL MARKETS FIRM */}
 
         {/* Hero Grid: Typography on Left & Complete 3D Globe on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center relative">
@@ -77,9 +79,10 @@ export const Hero: React.FC = () => {
             </motion.h1>
           </div>
 
-          {/* Right Column: Immersive 3D Interactive Rotating Globe with Countries & Global Hubs */}
+          {/* Right Column: Network Constellation (replaces HeroGlobe) */}
           <div className="lg:col-span-5 xl:col-span-6 relative flex justify-center lg:justify-end items-center pt-2">
-            <HeroGlobe />
+            {/* <HeroGlobe /> */}
+            <HeroNetworkConstellation />
           </div>
 
         </div>
@@ -107,7 +110,8 @@ export const Hero: React.FC = () => {
               id="hero-supporting-copy"
               className="text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-[0.06em] sm:tracking-[0.08em] leading-relaxed text-[#242323]/85 uppercase font-sans-editorial"
             >
-              WE OPERATE AT THE INTERSECTION OF RELATIONSHIPS, CAPITAL AND MARKET ACCESS, CONNECTING BUSINESSES, INSTITUTIONS AND QUALIFIED PARTICIPANTS WITH RELEVANT OPPORTUNITIES AND TRANSACTIONS.
+              Listed markets are our home ground. From IPOs and pre-IPO
+equity, we work with every desk a deal needs.
             </p>
           </motion.div>
 
@@ -115,6 +119,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex flex-col items-center"
           >
             <button
               id="hero-primary-cta"
@@ -124,6 +129,12 @@ export const Hero: React.FC = () => {
               <span>START A CONVERSATION</span>
               <span className="font-normal transition-transform duration-300 group-hover:translate-x-1">→</span>
             </button>
+            <span
+              id="hero-locations"
+              className="mt-2.5 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] text-[#242323]/60 uppercase"
+            >
+              Delhi NCR · Dubai
+            </span>
           </motion.div>
         </div>
 

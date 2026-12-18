@@ -79,8 +79,9 @@ export const FounderSection: React.FC = () => {
             {/* Founder Story Copy (Preserved Exactly) */}
             <div className="space-y-6 text-sm sm:text-base leading-relaxed text-[#F7F0E3]/85 font-sans-editorial">
               
-             <p> I entered the financial markets at sixteen with curiosity and conviction. </p>
-              <p>
+             <p> Started in the markets at sixteen, self-taught, trading through college. Equinexx is built on one
+rule: trust first, transaction second.</p>
+              {/* <p>
                 There was no blueprint. I taught myself, balanced college with trading, made mistakes, learned difficult lessons, and kept showing up every single day. The markets were never just a profession to me. They became an obsession. I wanted to understand not just how prices move, but how capital moves, how relationships are built, and how opportunities are created.
               </p>
 
@@ -92,7 +93,7 @@ export const FounderSection: React.FC = () => {
                 Today, that journey has grown into Equinexx, a capital markets firm operating across listed equities, pre IPO, unlisted securities, and private equity.
                </p>
 
-               <p>Everything we have built has come from starting with nothing, earning trust one relationship at a time, and staying true to the values that shaped us from day one.</p>
+               <p>Everything we have built has come from starting with nothing, earning trust one relationship at a time, and staying true to the values that shaped us from day one.</p> */}
 
               <p className="pt-2 border-t border-[#F7F0E3]/15 text-[#ffd899]/90 font-style-[italic] font-medium">"The market never promised me success. It only rewarded the days I refused to quit."</p>
             

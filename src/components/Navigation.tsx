@@ -81,19 +81,19 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenContact }) => {
           <nav className="hidden md:flex items-center gap-10 lg:gap-14">
             <button
               id="nav-link-platform"
-              onClick={() => scrollToSection('platform-section')}
+              onClick={() => scrollToSection('categories-section')}
               className="text-[11px] font-medium tracking-[0.18em] text-[#242323]/80 hover:text-[#74251F] transition-colors uppercase py-1 relative group cursor-pointer font-sans-editorial"
             >
-              PLATFORM
+              WHAT WE DO
               <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#74251F] transition-all duration-300 group-hover:w-full" />
             </button>
 
             <button
               id="nav-link-capabilities"
-              onClick={() => scrollToSection('capabilities-section')}
+              onClick={() => scrollToSection('network-section')}
               className="text-[11px] font-medium tracking-[0.18em] text-[#242323]/80 hover:text-[#74251F] transition-colors uppercase py-1 relative group cursor-pointer font-sans-editorial"
             >
-              CAPABILITIES
+              NETWORK
               <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#74251F] transition-all duration-300 group-hover:w-full" />
             </button>
 
@@ -102,7 +102,7 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenContact }) => {
               onClick={() => scrollToSection('founder-section')}
               className="text-[11px] font-medium tracking-[0.18em] text-[#242323]/80 hover:text-[#74251F] transition-colors uppercase py-1 relative group cursor-pointer font-sans-editorial"
             >
-              FOUNDER
+              LEADERSHIP
               <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#74251F] transition-all duration-300 group-hover:w-full" />
             </button>
 

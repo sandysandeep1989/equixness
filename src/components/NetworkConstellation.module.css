@@ -1,0 +1,294 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  padding: 2.5rem 1.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radialGlow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(138, 42, 42, 0.14) 0%,
+    rgba(180, 95, 75, 0.06) 45%,
+    rgba(252, 247, 238, 0) 74%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.svgLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.outerRing {
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+  animation: rotateClockwise 80s linear infinite;
+}
+
+.innerRing {
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+  animation: rotateCounterClockwise 60s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateCounterClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.spokeGroup {
+  transition: opacity 0.3s ease;
+}
+
+.spokeDimmed {
+  opacity: 0.35;
+}
+
+.spokeLine {
+  transition: stroke-width 0.3s ease, stroke-opacity 0.3s ease;
+}
+
+.spokeLineActive {
+  stroke-width: 1.75;
+  stroke-opacity: 1;
+}
+
+.signalDot {
+  filter: drop-shadow(0 0 4px rgba(116, 37, 31, 0.65));
+  transition: r 0.25s ease, fill 0.25s ease;
+}
+
+.signalDotActive {
+  filter: drop-shadow(0 0 7px rgba(116, 37, 31, 0.95));
+}
+
+.centerHub {
+  position: relative;
+  z-index: 10;
+  border-radius: 999px;
+  padding: 1.15rem 2.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(252, 247, 238, 0.88) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(110, 35, 35, 0.2);
+  box-shadow:
+    0 20px 50px rgba(90, 20, 20, 0.08),
+    0 0 0 6px rgba(110, 35, 35, 0.045),
+    0 0 0 7px rgba(110, 35, 35, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hubLogo {
+  width: clamp(6.5rem, 14vw, 8.5rem);
+  height: auto;
+  display: block;
+}
+
+.nodesLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.nodeWrapper {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+.nodeDimmed {
+  opacity: 0.35;
+}
+
+.nodePos0 {
+  left: 50%;
+  top: 16.5625%;
+}
+
+.nodePos1 {
+  left: 78.90625%;
+  top: 33.28125%;
+}
+
+.nodePos2 {
+  left: 78.90625%;
+  top: 66.71875%;
+}
+
+.nodePos3 {
+  left: 50%;
+  top: 83.4375%;
+}
+
+.nodePos4 {
+  left: 21.09375%;
+  top: 66.71875%;
+}
+
+.nodePos5 {
+  left: 21.09375%;
+  top: 33.28125%;
+}
+
+.nodePill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem 0.55rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(110, 35, 35, 0.14);
+  box-shadow: 0 8px 24px rgba(90, 20, 20, 0.05);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.nodePill:hover,
+.nodePillActive {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(116, 37, 31, 0.65);
+  box-shadow: 0 14px 30px rgba(90, 20, 20, 0.12);
+}
+
+.nodeIconWrap {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: rgba(116, 37, 31, 0.08);
+  color: #74251f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nodePill:hover .nodeIconWrap,
+.nodePillActive .nodeIconWrap {
+  background: #74251f;
+  color: #fcf7ee;
+}
+
+.nodeIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.nodeTitle {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #242323;
+}
+
+.nodeSubtitle {
+  font-size: 0.625rem;
+  font-weight: 400;
+  color: rgba(36, 35, 35, 0.62);
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    padding: 1.5rem 0.25rem;
+  }
+
+  .centerHub {
+    padding: 0.65rem 1.25rem;
+  }
+
+  .hubLogo {
+    width: 4.5rem;
+  }
+
+  .nodePill {
+    gap: 0.35rem;
+    padding: 0.32rem 0.6rem 0.32rem 0.38rem;
+  }
+
+  .nodeIconWrap {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .nodeIcon {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .nodeTitle {
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+
+  .nodeSubtitle {
+    font-size: 0.45rem;
+    margin-top: 0.08rem;
+  }
+}

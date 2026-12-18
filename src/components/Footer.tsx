@@ -85,19 +85,19 @@ export const Footer: React.FC = () => {
                 <li>
                   <button
                     id="footer-link-platform"
-                    onClick={() => scrollTo('platform-section')}
+                    onClick={() => scrollTo('categories-section')}
                     className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
                   >
-                    PLATFORM
+                    WHAT WE DO
                   </button>
                 </li>
                 <li>
                   <button
                     id="footer-link-capabilities"
-                    onClick={() => scrollTo('capabilities-section')}
+                    onClick={() => scrollTo('network-section')}
                     className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
                   >
-                    CAPABILITIES
+                    NETWORK
                   </button>
                 </li>
                 <li>
@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
                     onClick={() => scrollTo('founder-section')}
                     className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F7F0E3]/80 hover:text-[#74251F] transition-colors cursor-pointer"
                   >
-                    FOUNDER
+                    LEADERSHIP
                   </button>
                 </li>
                 <li>
@@ -187,6 +187,16 @@ export const Footer: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* Regulatory Note */}
+        <div className="mb-6 pb-6 border-b border-[#F7F0E3]/10">
+          <p
+            id="footer-regulatory-note"
+            className="text-[11px] leading-relaxed text-[#F7F0E3]/55 font-sans-editorial max-w-4xl"
+          >
+            Equinex Wolfex LLP (&quot;Equinexx&quot;) facilitates introductions and transactions. Regulated activities, including merchant banking, fund management, broking and investment advice, are carried out by the respective SEBI-registered entities. Pre-IPO opportunities are for eligible participants only and carry risk. Nothing on this site is an offer or a recommendation.
+          </p>
         </div>
 
         {/* Bottom Tier: Copyright, Attribution, Legal */}
