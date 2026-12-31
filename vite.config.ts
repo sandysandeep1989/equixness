@@ -19,58 +19,65 @@ function validateApiBody(body: any) {
   return errors;
 }
 
+function attachContactMiddleware(middlewares: any) {
+  middlewares.use('/api/contact', async (req: any, res: any) => {
+    if (req.method === 'POST') {
+      let body = '';
+      req.on('data', (chunk: any) => {
+        body += chunk;
+      });
+      req.on('end', async () => {
+        try {
+          const data = JSON.parse(body || '{}');
+          const errors = validateApiBody(data);
+
+          if (Object.keys(errors).length > 0) {
+            res.statusCode = 422;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ success: false, errors }));
+            return;
+          }
+
+          const { fullName, email, context } = data;
+          const result = await sendContactEmail({ fullName, email, context });
+
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(
+            JSON.stringify({
+              success: true,
+              message: 'Email sent successfully',
+              deliveryMode: result.deliveryMode,
+              testUrl: result.testUrl || null,
+            })
+          );
+        } catch (err: any) {
+          console.error('[API /api/contact Error]:', err);
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(
+            JSON.stringify({
+              success: false,
+              error: err?.message || 'Failed to send email. Please try again later.',
+            })
+          );
+        }
+      });
+    } else {
+      res.statusCode = 405;
+      res.end('Method Not Allowed');
+    }
+  });
+}
+
 function contactApiPlugin(): Plugin {
   return {
     name: 'contact-api-plugin',
     configureServer(server) {
-      server.middlewares.use('/api/contact', async (req, res) => {
-        if (req.method === 'POST') {
-          let body = '';
-          req.on('data', (chunk) => {
-            body += chunk;
-          });
-          req.on('end', async () => {
-            try {
-              const data = JSON.parse(body || '{}');
-              const errors = validateApiBody(data);
-
-              if (Object.keys(errors).length > 0) {
-                res.statusCode = 422;
-                res.setHeader('Content-Type', 'application/json');
-                res.end(JSON.stringify({ success: false, errors }));
-                return;
-              }
-
-              const { fullName, email, context } = data;
-              const result = await sendContactEmail({ fullName, email, context });
-
-              res.statusCode = 200;
-              res.setHeader('Content-Type', 'application/json');
-              res.end(
-                JSON.stringify({
-                  success: true,
-                  message: 'Email sent successfully',
-                  deliveryMode: result.deliveryMode,
-                  testUrl: result.testUrl || null,
-                })
-              );
-            } catch (err: any) {
-              console.error('[API /api/contact Error]:', err);
-              res.statusCode = 500;
-              res.setHeader('Content-Type', 'application/json');
-              res.end(
-                JSON.stringify({
-                  success: false,
-                  error: err?.message || 'Failed to send email. Please try again later.',
-                })
-              );
-            }
-          });
-        } else {
-          res.statusCode = 405;
-          res.end('Method Not Allowed');
-        }
-      });
+      attachContactMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attachContactMiddleware(server.middlewares);
     },
   };
 }
@@ -89,6 +96,11 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+    preview: {
+      host: '0.0.0.0',
+      port: 3001,
+      allowedHosts: ['equinexx.in', 'www.equinexx.in'],
     },
   };
 });
