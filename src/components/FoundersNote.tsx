@@ -24,7 +24,7 @@ export const FoundersNote: React.FC = () => {
             id="founders-note-heading"
             className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal text-[#242323] tracking-tight"
           >
-            Why I Built's Equinexx.
+            Why I Built Equinexx.
           </h2>
         </div>
 
